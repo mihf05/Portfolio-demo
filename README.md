@@ -110,7 +110,7 @@ Here are some screenshots of the portfolio in action:
 ### Homepage
 ![Homepage Screenshot](./demo/Screenshot_30-9-2025_232545_localhost.jpeg)
 
-### Projects Section
+### Contact Section
 ![Projects Screenshot](./demo/Screenshot_30-9-2025_232556_localhost.jpeg)
 
 ## Folder Structure
