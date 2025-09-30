@@ -1,0 +1,175 @@
+export const siteData = {
+  personal: {
+    name: "John Doe",
+    title: "Full Stack Developer",
+    email: "john.doe@example.com",
+    phone: "+1 (555) 123-4567",
+    location: "San Francisco, CA",
+    availability: "Available for new projects",
+    tagline: "Building Exceptional User Experiences",
+    description:
+      "I specialize in transforming ideas into engaging digital experiences. With expertise in modern web technologies, I create solutions that are both beautiful and functional.",
+    avatar: "/professional-developer-avatar.png",
+  },
+
+  social: {
+    github: "https://github.com/johndoe",
+    linkedin: "https://linkedin.com/in/johndoe",
+    twitter: "https://twitter.com/johndoe",
+    email: "mailto:john.doe@example.com",
+  },
+
+  navigation: [
+    { name: "Home", href: "/" },
+    { name: "Projects", href: "/#projects" },
+    { name: "Blog", href: "/blog" },
+    { name: "About", href: "/#about" },
+    { name: "Contact", href: "/contact" },
+  ],
+
+  projects: [
+    {
+      id: "dark-saas",
+      title: "Dark Saas Landing Page",
+      category: "A CASE STUDY • 2023",
+      description: "A modern SaaS landing page with dark theme and smooth animations.",
+      metrics: [
+        { label: "Improved user experience by", value: "40%" },
+        { label: "Increased sales by", value: "35%" },
+        { label: "Enhanced mobile traffic by", value: "45%" },
+      ],
+      image: "/dark-saas-preview.png",
+      liveUrl: "https://example.com/dark-saas",
+      technologies: ["Next.js", "Tailwind CSS", "Framer Motion"],
+    },
+    {
+      id: "light-saas",
+      title: "Light Saas Landing Page",
+      category: "INNOVATION CO. • 2023",
+      description: "A clean and modern landing page with light theme and engaging visuals.",
+      metrics: [
+        { label: "Boosted sales by", value: "30%" },
+        { label: "Enhanced user experience by", value: "40%" },
+        { label: "Increased customer reach by", value: "35%" },
+      ],
+      image: "/light-saas-preview.png",
+      liveUrl: "https://example.com/light-saas",
+      technologies: ["React", "TypeScript", "CSS3"],
+    },
+    {
+      id: "ai-startup",
+      title: "AI Startup Landing Page",
+      category: "QUANTUM DYNAMICS • 2023",
+      description: "An innovative AI startup landing page with futuristic design.",
+      metrics: [
+        { label: "Enhanced user experience by", value: "40%" },
+        { label: "Improved site speed by", value: "50%" },
+        { label: "Increased traffic by", value: "45%" },
+      ],
+      image: "/ai-startup-preview.png",
+      liveUrl: "https://example.com/ai-startup",
+      technologies: ["Next.js", "Three.js", "WebGL"],
+    },
+  ],
+
+  testimonials: [
+    {
+      name: "Alex Turner",
+      role: "Marketing Director at TechFlow",
+      avatar: "/professional-man-avatar.png",
+      content:
+        "I was very impressed in developing our website. He listened carefully to our requirements and delivered a site that exceeded our expectations. We couldn't be happier with the results!",
+      rating: 5,
+    },
+    {
+      name: "Olivia Green",
+      role: "Founder of GreenLeaf",
+      avatar: "/professional-woman-avatar.png",
+      content:
+        "Working with Alex was a pleasure. His attention to detail and commitment to quality are unmatched. Our website has seen a significant increase in traffic and engagement since launch.",
+      rating: 5,
+    },
+  ],
+
+  about: {
+    title: "A Glimpse Into My World",
+    description: "Learn more about who I am, what I do, and what inspires me.",
+    currentBook: {
+      title: "Atomic Habits",
+      author: "James Clear",
+      cover: "/atomic-habits-cover.png",
+      description: "I believe in the power of continuous learning. Here's what I'm currently reading.",
+    },
+    tools: [
+      { name: "JavaScript", icon: "/js.png" },
+      { name: "HTML5", icon: "/html-5.png" },
+      { name: "CSS3", icon: "/css-3.png" },
+      { name: "React", icon: "/atom.png" },
+      { name: "Figma", icon: "/figma.png" },
+      { name: "Tailwind", icon: "/tailwind-logo.png" },
+    ],
+    interests: [
+      { name: "Reading", icon: "BookOpen" },
+      { name: "Photography", icon: "Camera" },
+      { name: "Traveling", icon: "Plane" },
+      { name: "Fitness", icon: "Dumbbell" },
+      { name: "Music", icon: "Music" },
+      { name: "Gaming", icon: "Gamepad2" },
+      { name: "Cooking", icon: "ChefHat" },
+      { name: "Hiking", icon: "Mountain" },
+    ],
+    mapImage: "/map.png",
+  },
+
+  technologies: [
+    "JAVASCRIPT",
+    "TYPESCRIPT",
+    "REACT",
+    "NEXT.JS",
+    "NODE.JS",
+    "TAILWIND CSS",
+    "FIGMA",
+    "MONGODB",
+    "POSTGRESQL",
+    "GRAPHQL",
+  ],
+
+  blogPosts: [
+    {
+      slug: "building-scalable-nextjs-apps",
+      title: "Building Scalable Next.js Applications",
+      excerpt: "Learn the best practices for building scalable and performant Next.js applications.",
+      content: "Full blog post content here...",
+      author: "John Doe",
+      date: "2024-01-15",
+      readTime: "8 min read",
+      category: "Development",
+      image: "/nextjs-development.png",
+      featured: true,
+    },
+    {
+      slug: "modern-ui-ux-principles",
+      title: "Modern UI/UX Design Principles",
+      excerpt: "Explore the fundamental principles of creating beautiful and functional user interfaces.",
+      content: "Full blog post content here...",
+      author: "John Doe",
+      date: "2024-01-10",
+      readTime: "6 min read",
+      category: "Design",
+      image: "/ui-ux-design-concept.png",
+      featured: false,
+    },
+    {
+      slug: "web-performance-optimization",
+      title: "Web Performance Optimization Techniques",
+      excerpt: "Discover proven techniques to make your websites faster and more efficient.",
+      content: "Full blog post content here...",
+      author: "John Doe",
+      date: "2024-01-05",
+      readTime: "10 min read",
+      category: "Performance",
+      image: "/web-performance-optimization.png",
+      featured: false,
+    },
+  ],
+}
