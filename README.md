@@ -28,8 +28,8 @@ npm install
 bun install
 ```
 
-### 3. Configure Environment Variables
-Create a `.env.local` file in the root directory. Example:
+### 3. Configure Environment Variables (Optional)
+If you plan to use the contact form, create a `.env.local` file in the root directory. Example:
 
 ```env
 SMTP_HOST=your_smtp_host
@@ -66,9 +66,52 @@ bun run start
 ```
 
 ## Customization
-- Update your personal info, projects, and blog posts in `lib/data.ts`.
-- Add or edit components in the `components/` directory.
-- Customize styles in `app/globals.css` or `styles/globals.css`.
+
+### Using data.ts
+The portfolio content is managed through `lib/data.ts`. This file contains all the customizable data for your portfolio including:
+
+- **Personal Information**: Name, title, contact details, bio
+- **Projects**: Showcase your work with descriptions, metrics, and technologies
+- **Testimonials**: Add client or colleague reviews
+- **Blog Posts**: Write and display your articles
+- **About Section**: Personal interests, tools, and current reading
+- **Social Links**: GitHub, LinkedIn, Twitter, etc.
+
+To customize your portfolio:
+1. Open `lib/data.ts`
+2. Update the `siteData` object with your information
+3. Replace placeholder images in `public/` with your own
+4. Modify text, add/remove projects, update contact info
+
+Example structure:
+```typescript
+export const siteData = {
+  personal: {
+    name: "Your Name",
+    title: "Your Title",
+    // ... other personal info
+  },
+  projects: [
+    {
+      id: "your-project",
+      title: "Your Project Title",
+      description: "Project description",
+      // ... project details
+    }
+  ],
+  // ... other sections
+}
+```
+
+## Demo
+
+Here are some screenshots of the portfolio in action:
+
+### Homepage
+![Homepage Screenshot](./demo/Screenshot_30-9-2025_232545_localhost.jpeg)
+
+### Projects Section
+![Projects Screenshot](./demo/Screenshot_30-9-2025_232556_localhost.jpeg)
 
 ## Folder Structure
 - `app/` — Next.js app directory (pages, layouts, API routes)
