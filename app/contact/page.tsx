@@ -1,230 +1,117 @@
-"use client"
-
-import type React from "react"
-
-import { useState } from "react"
-import { Header } from "@/components/header"
-import { StarField } from "@/components/star-field"
-import { Card } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Mail, MapPin, Phone, Send } from "lucide-react"
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Mail, MapPin, Phone } from "lucide-react"
 import { siteData } from "@/lib/data"
-import Image from "next/image"
+import { ContactForm } from "@/components/contact-form"
+import { Reveal } from "@/components/reveal"
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Start a project, ask a question, or just say hello.",
+}
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle")
+  const { personal, social, faqs } = siteData
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setSubmitStatus("idle")
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      })
-
-      if (response.ok) {
-        setSubmitStatus("success")
-        setFormData({ name: "", email: "", subject: "", message: "" })
-      } else {
-        setSubmitStatus("error")
-      }
-    } catch (error) {
-      setSubmitStatus("error")
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }))
-  }
-  const { about } = siteData
+  const details = [
+    { icon: Mail, label: "Email", value: personal.email, href: `mailto:${personal.email}` },
+    { icon: Phone, label: "Phone", value: personal.phone, href: `tel:${personal.phone.replace(/[^+\d]/g, "")}` },
+    { icon: MapPin, label: "Location", value: personal.location },
+  ]
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      
-      <StarField />
-      <Header />
+    <section className="pt-32 pb-24 sm:pt-40 md:pt-48 md:pb-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal>
+          <p className="eyebrow">Contact</p>
+          <h1 className="display mt-5 max-w-3xl text-[clamp(2.5rem,7vw,5.5rem)]">
+            Tell me what you
+            <br />
+            <span className="italic text-accent">are trying to build.</span>
+          </h1>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            The more context you give me, the more useful my first reply will be. Deadlines and budgets welcome —
+            they shape the answer rather than spoil it.
+          </p>
+        </Reveal>
 
-      <main className="relative z-10 pt-32 pb-20">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16 space-y-4">
-            <p className="text-sm text-primary font-medium tracking-wider uppercase">Get In Touch</p>
-            <h1 className="text-4xl md:text-6xl font-bold text-balance">Let's Work Together</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-balance">
-              Have a project in mind? I'd love to hear about it. Send me a message and let's create something amazing
-              together.
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {/* Contact Information */}
-            <div className="space-y-6">
-              <Card className="p-6 border-border/50 bg-card/50 backdrop-blur-sm">
-                <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
-
-                <div className="space-y-4">
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Email</h3>
-                      <p className="text-muted-foreground">{siteData.personal.email}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Phone className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Phone</h3>
-                      <p className="text-muted-foreground">{siteData.personal.phone}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Location</h3>
-                      <p className="text-muted-foreground">{siteData.personal.location}</p>
-                    </div>
-                  </div>
-                </div>
-              </Card>
-
-              {/* Map Image */}
-              <Card className="p-6 border-border/50 bg-card/50 backdrop-blur-sm overflow-hidden">
-                <div className="relative aspect-video w-full">
-                  <Image
-                    src={about.mapImage || "/placeholder.svg"}
-                    alt="Location map"
-                    fill
-                    className="object-cover rounded-lg opacity-80"
-                  />
-                </div>
-              </Card>
+        <div className="mt-16 grid gap-14 md:grid-cols-[1.25fr_0.75fr] md:gap-20">
+          <Reveal delay={80}>
+            <div className="rounded-2xl border border-border bg-surface p-7 sm:p-10">
+              <ContactForm />
             </div>
+          </Reveal>
 
-            {/* Contact Form */}
-            <Card className="p-6 md:p-8 border-border/50 bg-card/50 backdrop-blur-sm">
-              <h2 className="text-2xl font-bold mb-6">Send Me a Message</h2>
+          <Reveal delay={140}>
+            <div className="space-y-10">
+              <div>
+                <p className="eyebrow">Direct</p>
+                <ul className="mt-5 space-y-5">
+                  {details.map((item) => (
+                    <li key={item.label} className="flex items-start gap-4">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border">
+                        <item.icon className="h-4 w-4 text-muted-foreground" />
+                      </span>
+                      <div>
+                        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted-foreground">
+                          {item.label}
+                        </p>
+                        {item.href ? (
+                          <a href={item.href} className="link-underline mt-1 block text-sm">
+                            {item.value}
+                          </a>
+                        ) : (
+                          <p className="mt-1 text-sm">{item.value}</p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">
-                    Name
-                  </label>
-                  <Input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    placeholder="Your name"
-                    className="bg-background/50"
-                  />
+              <div className="rounded-2xl border border-border bg-surface p-7">
+                <div className="flex items-center gap-2.5">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                  </span>
+                  <p className="text-sm font-medium">{personal.availability}</p>
                 </div>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Current lead time is roughly three weeks. Smaller audits and sprints can usually start sooner.
+                </p>
+              </div>
 
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">
-                    Email
-                  </label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    placeholder="your.email@example.com"
-                    className="bg-background/50"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="subject" className="block text-sm font-medium mb-2">
-                    Subject
-                  </label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    placeholder="What's this about?"
-                    className="bg-background/50"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
-                    Message
-                  </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    placeholder="Tell me about your project..."
-                    rows={6}
-                    className="bg-background/50 resize-none"
-                  />
-                </div>
-
-                {submitStatus === "success" && (
-                  <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/30 text-green-500">
-                    Message sent successfully! I'll get back to you soon.
-                  </div>
-                )}
-
-                {submitStatus === "error" && (
-                  <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-500">
-                    Failed to send message. Please try again or email me directly.
-                  </div>
-                )}
-
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
-                >
-                  {isSubmitting ? (
-                    "Sending..."
-                  ) : (
-                    <>
-                      Send Message
-                      <Send className="w-4 h-4 ml-2" />
-                    </>
-                  )}
-                </Button>
-              </form>
-            </Card>
-          </div>
+              <div>
+                <p className="eyebrow">Elsewhere</p>
+                <ul className="mt-5 space-y-2.5">
+                  {social.map((item) => (
+                    <li key={item.name}>
+                      <Link
+                        href={item.href}
+                        target={item.href.startsWith("http") ? "_blank" : undefined}
+                        rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="link-underline text-sm text-muted-foreground hover:text-foreground"
+                      >
+                        {item.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Reveal>
         </div>
-      </main>
-    </div>
+
+        <div className="mt-24 grid gap-8 border-t border-border pt-16 md:grid-cols-2">
+          {faqs.map((faq, i) => (
+            <Reveal key={faq.question} delay={i * 50}>
+              <h2 className="display text-2xl">{faq.question}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }

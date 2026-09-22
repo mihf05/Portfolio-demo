@@ -1,27 +1,26 @@
-import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
-import { FeaturedProjects } from "@/components/featured-projects"
-import { TechMarquee } from "@/components/tech-marquee"
+import { Marquee } from "@/components/marquee"
+import { SelectedWork } from "@/components/selected-work"
+import { Services } from "@/components/services"
+import { AboutStrip } from "@/components/about-strip"
+import { Process } from "@/components/process"
 import { Testimonials } from "@/components/testimonials"
-import { AboutMe } from "@/components/about-me"
-import { CTASection } from "@/components/cta-section"
-import { Footer } from "@/components/footer"
-import { StarField } from "@/components/star-field"
+import { JournalPreview } from "@/components/journal-preview"
+import { ContactCTA } from "@/components/contact-cta"
+import { siteData } from "@/lib/data"
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      <StarField />
-      <Header />
-      <main>
-        <Hero />
-        <FeaturedProjects />
-        <TechMarquee />
-        <Testimonials />
-        <AboutMe />
-        <CTASection />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <Hero />
+      <Marquee items={siteData.marquee} />
+      <SelectedWork />
+      <Services />
+      <AboutStrip />
+      <Process />
+      <Testimonials />
+      <JournalPreview />
+      <ContactCTA />
+    </>
   )
 }

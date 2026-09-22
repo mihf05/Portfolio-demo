@@ -1,122 +1,103 @@
-# Portfolio Demo
+# Portfolio
 
-A modern, customizable portfolio website built with Next.js, TypeScript, and Tailwind CSS. Easily showcase your projects, blog posts, and personal information.
+A personal portfolio site built with Next.js 14, TypeScript and Tailwind CSS v4 — an
+editorial, type-led design with a warm paper palette, a serif display face, scroll
+reveals and a full dark mode.
 
-## Features
-- Next.js 14 app directory
-- TypeScript support
-- Tailwind CSS styling
-- Modular components
-- Blog, Projects, About, and Contact pages
-- Responsive and accessible design
+![Homepage](./demo/preview-home.png)
+![Case study](./demo/preview-case-study.png)
 
-## Getting Started
+## What's in it
 
-### 1. Clone the Repository
+| Route | What it is |
+| --- | --- |
+| `/` | Hero, marquee, selected work, capabilities, about, process, testimonials, journal preview, CTA |
+| `/work` | Full project index |
+| `/work/[slug]` | Case study: problem, approach, outcome, results, gallery, next project |
+| `/about` | Long-form bio, client marquee, stats, experience timeline, FAQs |
+| `/blog` and `/blog/[slug]` | Journal index and article pages |
+| `/contact` | Contact form (SMTP-backed), direct details, availability |
+
+Everything under `/work` and `/blog` is statically generated from `lib/data.ts` via
+`generateStaticParams`.
+
+### Design notes
+
+- **Typography** — Instrument Serif for display, Inter for body, Geist Mono for labels,
+  all loaded through `next/font` (no layout shift, no external request at runtime).
+- **Theming** — CSS custom properties in `app/globals.css`, light and dark defined as
+  token sets. `next-themes` follows the system preference by default; the header toggle
+  overrides it.
+- **Motion** — One `Reveal` component built on `IntersectionObserver`, with the CSS in
+  `globals.css` so `prefers-reduced-motion` is honoured in one place.
+- **Artwork** — The project covers in `public/work/` are generated SVGs, so the repo
+  stays light. Swap them for real screenshots when you have them.
+
+## Getting started
+
 ```sh
-git clone https://github.com/mihf05/Portfolio-demo.git
-cd Portfolio-demo
+npm install     # or: bun install
+npm run dev     # http://localhost:3000
 ```
 
-### 2. Install Dependencies
-#### Using npm
-```sh
-npm install
-```
-#### Using bun
-```sh
-bun install
-```
+Build and serve a production bundle:
 
-### 3. Configure Environment Variables (Optional)
-If you plan to use the contact form, create a `.env.local` file in the root directory. Example:
-
-```env
-SMTP_HOST=your_smtp_host
-SMTP_PORT=your_smtp_port
-SMTP_SECURE=your_smtp_secure_setting
-SMTP_USER=your_smtp_user
-SMTP_PASSWORD=your_smtp_password
-```
-
-> **Note:** Check your codebase for any required environment variables and update `.env.local` accordingly.
-
-### 4. Run the Development Server
-#### Using npm
-```sh
-npm run dev
-```
-#### Using bun
-```sh
-bun run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) to view your site.
-
-### 5. Build for Production
-#### Using npm
 ```sh
 npm run build
 npm start
 ```
-#### Using bun
-```sh
-bun run build
-bun run start
+
+> If the build fails with `Failed to load native binding` or a missing `lightningcss`
+> module, install the platform binaries for your machine:
+> `npm install lightningcss-linux-x64-gnu @tailwindcss/oxide-linux-x64-gnu`
+> (substitute your own platform suffix, e.g. `darwin-arm64`).
+
+### Contact form
+
+The form at `/contact` posts to `app/api/contact/route.tsx`, which sends mail over SMTP
+and auto-replies to the sender. Add a `.env.local`:
+
+```env
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=you@example.com
+SMTP_PASSWORD=your_app_password
 ```
 
-## Customization
+Without these the form still renders and validates; sending will return an error the UI
+surfaces, pointing people at the email address instead.
 
-### Using data.ts
-The portfolio content is managed through `lib/data.ts`. This file contains all the customizable data for your portfolio including:
+## Making it yours
 
-- **Personal Information**: Name, title, contact details, bio
-- **Projects**: Showcase your work with descriptions, metrics, and technologies
-- **Testimonials**: Add client or colleague reviews
-- **Blog Posts**: Write and display your articles
-- **About Section**: Personal interests, tools, and current reading
-- **Social Links**: GitHub, LinkedIn, Twitter, etc.
+All copy, projects, posts and links live in one file: **`lib/data.ts`**.
 
-To customize your portfolio:
-1. Open `lib/data.ts`
-2. Update the `siteData` object with your information
-3. Replace placeholder images in `public/` with your own
-4. Modify text, add/remove projects, update contact info
-
-Example structure:
-```typescript
+```ts
 export const siteData = {
-  personal: {
-    name: "Your Name",
-    title: "Your Title",
-    // ... other personal info
-  },
-  projects: [
-    {
-      id: "your-project",
-      title: "Your Project Title",
-      description: "Project description",
-      // ... project details
-    }
-  ],
-  // ... other sections
+  personal: { name, role, email, phone, location, availability, tagline, intro, bio, avatar },
+  social:   [{ name, href }],
+  navigation, marquee, clients, stats,
+  services: [{ title, description, deliverables }],
+  process:  [{ title, description }],
+  projects: [{ slug, title, client, year, summary, cover, challenge, approach, outcome, results, gallery }],
+  experience, testimonials, faqs,
+  posts:    [{ slug, title, excerpt, date, readTime, category, cover, body }],
 }
 ```
 
-## Demo
+1. Replace the placeholder persona in `personal` with your own details.
+2. Rewrite `projects` — a case study needs a `slug`, a `cover` image and the
+   `challenge` / `approach` / `outcome` trio; `featured: true` puts it on the homepage.
+3. Drop your own images into `public/` and point `cover`, `gallery` and `avatar` at them.
+4. Adjust the palette by editing the `:root` and `.dark` token blocks in
+   `app/globals.css` — the accent colour is the `--accent` token.
 
-Here are some screenshots of the portfolio in action:
+## Folder structure
 
-### Homepage
-![Homepage Screenshot](./demo/Screenshot_30-9-2025_232545_localhost.jpeg)
-
-### Contact Section
-![Projects Screenshot](./demo/Screenshot_30-9-2025_232556_localhost.jpeg)
-
-## Folder Structure
-- `app/` — Next.js app directory (pages, layouts, API routes)
-- `components/` — Reusable UI components
-- `lib/` — Data and utility functions
-- `public/` — Static assets (images, icons)
-- `styles/` — Global styles
-
+```
+app/          Routes, layout, API route, global styles
+components/   Page sections and shared UI (components/ui = shadcn primitives)
+lib/data.ts   All site content
+lib/utils.ts  cn() and date formatting
+public/work/  Generated project artwork
+```

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img">
+  <defs>
+  <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3"/>
+  <feColorMatrix type="saturate" values="0"/></filter></defs>
+  <rect width="800" height="1000" fill="#EDE6DA"/>
+  <circle cx="400" cy="640" r="330" fill="#D8CCB8"/>
+  <circle cx="400" cy="380" r="170" fill="#211F1B" opacity="0.88"/>
+  <path d="M120 1000c0-160 125-290 280-290s280 130 280 290z" fill="#211F1B" opacity="0.88"/>
+  <circle cx="400" cy="380" r="170" fill="none" stroke="#C4502A" stroke-width="6" opacity="0.9"/>
+  <rect x="60" y="60" width="680" height="880" fill="none" stroke="#211F1B" stroke-opacity="0.25" stroke-width="2"/>
+  <rect width="800" height="1000" filter="url(#g)" opacity="0.07"/>
+</svg>
