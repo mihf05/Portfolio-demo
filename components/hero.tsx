@@ -1,48 +1,87 @@
-import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
+import Link from "next/link"
 import Image from "next/image"
+import { ArrowDown, ArrowUpRight } from "lucide-react"
+import { siteData } from "@/lib/data"
+import { Reveal } from "@/components/reveal"
 
 export function Hero() {
+  const { personal } = siteData
+
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16">
-      <div className="max-w-4xl mx-auto text-center space-y-8">
-        <div className="flex justify-center mb-6">
-          <div className="relative">
-            <div className="absolute inset-0 bg-primary/30 blur-3xl rounded-full animate-pulse" />
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-primary/50 overflow-hidden bg-muted">
-              <Image src="/professional-developer-avatar.png" alt="Profile" width={112} height={112} className="object-cover" />
-            </div>
+    <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 md:pt-48 md:pb-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid items-end gap-14 md:grid-cols-[1.35fr_0.65fr]">
+          <div>
+            <Reveal>
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs text-muted-foreground">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                </span>
+                {personal.availability}
+              </span>
+            </Reveal>
+
+            <Reveal delay={80}>
+              <h1 className="display mt-8 text-[clamp(2.75rem,8vw,6.5rem)]">
+                Calm interfaces
+                <br />
+                for products that
+                <br />
+                <span className="italic text-accent">refuse to be boring.</span>
+              </h1>
+            </Reveal>
+
+            <Reveal delay={160}>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">{personal.intro}</p>
+            </Reveal>
+
+            <Reveal delay={220}>
+              <div className="mt-10 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/work"
+                  className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
+                >
+                  See selected work
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-medium transition-colors hover:border-foreground/40"
+                >
+                  Start a project
+                </Link>
+              </div>
+            </Reveal>
           </div>
+
+          <Reveal delay={260} className="hidden md:block">
+            <figure className="relative">
+              <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+                <Image
+                  src={personal.avatar}
+                  alt={`Portrait of ${personal.name}`}
+                  width={800}
+                  height={1000}
+                  priority
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground">
+                {personal.name}
+                <br />
+                {personal.location}
+              </figcaption>
+            </figure>
+          </Reveal>
         </div>
 
-        <div className="flex items-center justify-center gap-2">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-          </span>
-          <p className="text-sm text-muted-foreground font-medium">Available for new projects</p>
-        </div>
-
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-balance leading-tight">
-          Building Exceptional
-          <br />
-          User Experiences
-        </h1>
-
-        <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-balance leading-relaxed">
-          I am a passionate developer dedicated to crafting beautiful, functional, and user-centered digital
-          experiences. Let's build something amazing together.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-          <Button size="lg" variant="outline" className="border-border/50 hover:bg-accent bg-transparent">
-            Explore My Work
-          </Button>
-          <Button size="lg" className="bg-foreground text-background hover:bg-foreground/90 gap-2">
-            Let's Connect
-            <ArrowRight className="w-4 h-4" />
-          </Button>
-        </div>
+        <Reveal delay={320}>
+          <div className="mt-20 flex items-center gap-3 text-muted-foreground md:mt-28">
+            <ArrowDown className="h-4 w-4" />
+            <span className="eyebrow">Selected work below</span>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

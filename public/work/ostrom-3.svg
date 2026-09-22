@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+  <defs>
+  <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3"/>
+  <feColorMatrix type="saturate" values="0"/></filter>
+    <linearGradient id="gr228" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9B26A" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#8A9A7B" stop-opacity="0.75"/>
+    </linearGradient>
+    <clipPath id="cp228"><rect width="1200" height="900"/></clipPath>
+  </defs>
+  <rect width="1200" height="900" fill="#1C1B19"/>
+  <g clip-path="url(#cp228)"><circle cx="453" cy="698" r="325" fill="#D9B26A" opacity="0.38"/><circle cx="270" cy="363" r="142" fill="#8A9A7B" opacity="0.38"/><circle cx="701" cy="462" r="229" fill="#2B2926" opacity="0.38"/><circle cx="751" cy="313" r="312" fill="#D9B26A" opacity="0.38"/><circle cx="464" cy="666" r="134" fill="#8A9A7B" opacity="0.38"/><rect x="120" y="90" width="960" height="720" fill="none" stroke="#F3EFE8" stroke-opacity="0.2"/></g>
+  <rect width="1200" height="900" filter="url(#g)" opacity="0.06"/>
+</svg>

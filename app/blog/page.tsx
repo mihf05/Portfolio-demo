@@ -1,175 +1,84 @@
-import { Header } from "@/components/header"
-import { StarField } from "@/components/star-field"
-import { Card } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Calendar, Clock, ArrowRight } from "lucide-react"
+import type { Metadata } from "next"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import Image from "next/image"
+import { ArrowUpRight } from "lucide-react"
+import { siteData } from "@/lib/data"
+import { Reveal } from "@/components/reveal"
+import { ContactCTA } from "@/components/contact-cta"
+import { formatDate } from "@/lib/utils"
 
-const blogPosts = [
-  {
-    id: 1,
-    title: "Building Scalable Web Applications with Next.js 15",
-    excerpt:
-      "Explore the latest features in Next.js 15 and learn how to build performant, scalable web applications with the App Router and Server Components.",
-    date: "2024-03-15",
-    readTime: "8 min read",
-    category: "Development",
-    image: "/nextjs-development.png",
-    slug: "building-scalable-web-apps-nextjs-15",
-  },
-  {
-    id: 2,
-    title: "The Art of UI/UX Design: Creating Exceptional User Experiences",
-    excerpt:
-      "Dive deep into the principles of modern UI/UX design and discover how to create interfaces that users love and remember.",
-    date: "2024-03-10",
-    readTime: "6 min read",
-    category: "Design",
-    image: "/ui-ux-design-concept.png",
-    slug: "art-of-ui-ux-design",
-  },
-  {
-    id: 3,
-    title: "Optimizing Web Performance: A Comprehensive Guide",
-    excerpt:
-      "Learn advanced techniques for optimizing web performance, from code splitting to image optimization and everything in between.",
-    date: "2024-03-05",
-    readTime: "10 min read",
-    category: "Performance",
-    image: "/web-performance-optimization.png",
-    slug: "optimizing-web-performance-guide",
-  },
-  {
-    id: 4,
-    title: "Modern CSS Techniques for Responsive Design",
-    excerpt:
-      "Master modern CSS features like Grid, Flexbox, and Container Queries to create truly responsive and adaptive layouts.",
-    date: "2024-02-28",
-    readTime: "7 min read",
-    category: "CSS",
-    image: "/css-responsive-design.jpg",
-    slug: "modern-css-responsive-design",
-  },
-  {
-    id: 5,
-    title: "TypeScript Best Practices for Large-Scale Applications",
-    excerpt:
-      "Discover essential TypeScript patterns and best practices that will help you build maintainable and type-safe applications.",
-    date: "2024-02-20",
-    readTime: "9 min read",
-    category: "TypeScript",
-    image: "/typescript-code.png",
-    slug: "typescript-best-practices",
-  },
-  {
-    id: 6,
-    title: "The Future of Web Development: Trends to Watch in 2024",
-    excerpt:
-      "Stay ahead of the curve with insights into the latest web development trends, from AI integration to edge computing.",
-    date: "2024-02-15",
-    readTime: "5 min read",
-    category: "Trends",
-    image: "/future-technology-cityscape.png",
-    slug: "future-web-development-2024",
-  },
-]
+export const metadata: Metadata = {
+  title: "Journal",
+  description: "Notes on design systems, craft and the parts of the process nobody photographs.",
+}
 
-export default function BlogPage() {
+export default function JournalPage() {
+  const [lead, ...rest] = siteData.posts
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <StarField />
-      <Header />
-
-      <main className="relative z-10 pt-24 pb-20">
-        <div className="container mx-auto px-4">
-          {/* Hero Section */}
-          <div className="text-center mb-16 space-y-4 py-12">
-            <Badge variant="outline" className="border-primary/30 text-primary">
-              Blog
-            </Badge>
-            <h1 className="text-4xl md:text-6xl font-bold text-balance">Thoughts & Insights</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg text-balance">
-              Exploring web development, design, and technology through articles and tutorials.
+    <>
+      <section className="pt-32 pb-16 sm:pt-40 md:pt-48">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal>
+            <p className="eyebrow">Journal · {siteData.posts.length} entries</p>
+            <h1 className="display mt-5 text-[clamp(2.75rem,8vw,6rem)]">
+              Notes from
+              <br />
+              <span className="italic text-accent">the workbench.</span>
+            </h1>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              Short pieces on craft, design systems and the parts of the process nobody photographs.
             </p>
-          </div>
+          </Reveal>
+        </div>
+      </section>
 
-          {/* Featured Post */}
-          <div className="mb-16">
-            <Card className="overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm">
-              <div className="grid md:grid-cols-2 gap-0">
-                <div className="relative h-64 md:h-auto">
-                  <img
-                    src={blogPosts[0].image || "/placeholder.svg"}
-                    alt={blogPosts[0].title}
-                    className="w-full h-full object-cover"
-                  />
-                  <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground">Featured</Badge>
-                </div>
-                <div className="p-8 md:p-10 flex flex-col justify-center">
-                  <Badge variant="secondary" className="w-fit mb-4">
-                    {blogPosts[0].category}
-                  </Badge>
-                  <h2 className="text-2xl md:text-3xl font-bold mb-4 text-balance">{blogPosts[0].title}</h2>
-                  <p className="text-muted-foreground mb-6 leading-relaxed">{blogPosts[0].excerpt}</p>
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground mb-6">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="w-4 h-4" />
-                      <span>{new Date(blogPosts[0].date).toLocaleDateString()}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Clock className="w-4 h-4" />
-                      <span>{blogPosts[0].readTime}</span>
-                    </div>
-                  </div>
-                  <Link href={`/blog/${blogPosts[0].slug}`}>
-                    <Button className="w-fit group">
-                      Read Article
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </Button>
-                  </Link>
-                </div>
+      <section className="pb-24 md:pb-32">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal>
+            <Link href={`/blog/${lead.slug}`} className="group grid gap-8 md:grid-cols-2 md:items-center">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-surface">
+                <Image
+                  src={lead.cover}
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 100vw, 600px"
+                  className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                />
               </div>
-            </Card>
-          </div>
+              <div>
+                <p className="eyebrow">
+                  {lead.category} · {formatDate(lead.date)} · {lead.readTime}
+                </p>
+                <h2 className="display mt-4 text-[clamp(1.875rem,4vw,3rem)] transition-colors group-hover:text-accent">
+                  {lead.title}
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">{lead.excerpt}</p>
+                <span className="link-underline mt-6 inline-flex items-center gap-1.5 text-sm font-medium">
+                  Read it <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </Link>
+          </Reveal>
 
-          {/* Blog Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogPosts.slice(1).map((post) => (
-              <Link key={post.id} href={`/blog/${post.slug}`} className="group">
-                <Card className="overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm h-full transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10">
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={post.image || "/placeholder.svg"}
-                      alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
+          <div className="mt-20 divide-y divide-border border-y border-border">
+            {rest.map((post, i) => (
+              <Reveal key={post.slug} delay={i * 60}>
+                <Link href={`/blog/${post.slug}`} className="group grid gap-3 py-8 md:grid-cols-[auto_1fr_auto] md:items-baseline md:gap-10">
+                  <span className="font-mono text-xs text-muted-foreground">{formatDate(post.date)}</span>
+                  <div>
+                    <h3 className="display text-2xl transition-colors group-hover:text-accent sm:text-3xl">{post.title}</h3>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
                   </div>
-                  <div className="p-6">
-                    <Badge variant="secondary" className="mb-3">
-                      {post.category}
-                    </Badge>
-                    <h3 className="text-xl font-bold mb-3 text-balance group-hover:text-primary transition-colors">
-                      {post.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm mb-4 leading-relaxed line-clamp-2">{post.excerpt}</p>
-                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                      <div className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
-                        <span>{new Date(post.date).toLocaleDateString()}</span>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        <span>{post.readTime}</span>
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              </Link>
+                  <span className="font-mono text-xs text-muted-foreground">{post.readTime}</span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <ContactCTA />
+    </>
   )
 }
